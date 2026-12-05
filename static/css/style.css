@@ -500,3 +500,175 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   .catalog-card:active { transform: none; }
 }
+
+
+/* ==========================================
+   Mobile refresh: compact guide and constructor
+   Same spacing scale as the mobile home page
+   ========================================== */
+@media (max-width: 760px) {
+  .constructor-page, .guide-page {
+    padding-top: 21px;
+    padding-bottom: 48px;
+  }
+  .constructor-page .back-link, .guide-page .back-link {
+    margin-bottom: 12px;
+    padding: 5px 0;
+    font-size: 13px;
+  }
+
+  /* Создание промпта */
+  .constructor-heading { margin-bottom: 18px; }
+  .constructor-heading .section-label { font-size: 11px; }
+  .constructor-heading h1 {
+    margin: 4px 0 7px;
+    font-size: clamp(24px, 6.4vw, 30px);
+    line-height: 1.18;
+    letter-spacing: -.65px;
+  }
+  .constructor-heading p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .constructor-layout { gap: 14px; }
+  .constructor-page .panel {
+    padding: 17px;
+    border-radius: 18px;
+  }
+  .constructor-page .panel-header { margin-bottom: 12px; }
+  .constructor-page .panel-header h2 { font-size: 18px; }
+  .constructor-page .panel-header p { font-size: 12px; line-height: 1.45; }
+  .constructor-page .mode-switcher {
+    gap: 9px;
+    padding: 8px 0 12px;
+    margin-bottom: 14px;
+  }
+  .constructor-page .mode-label { font-size: 13px; }
+  .constructor-page .mode-buttons { padding: 3px; border-radius: 11px; }
+  .constructor-page .mode-button { padding: 9px 12px; font-size: 12px; }
+  .constructor-page .form-fields { gap: 13px; }
+  .constructor-page .form-group { gap: 5px; }
+  .constructor-page .form-label { font-size: 13px; }
+  .constructor-page .form-control,
+  .constructor-page .form-group input,
+  .constructor-page .form-group select,
+  .constructor-page .form-group textarea {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 16px; /* Prevents unwanted iOS zoom on input focus */
+  }
+  .constructor-page .form-group textarea { min-height: 78px; }
+  .constructor-page .form-actions,
+  .constructor-page .result-actions {
+    gap: 9px;
+    margin-top: 17px;
+  }
+  .constructor-page .form-actions .button,
+  .constructor-page .result-actions .button {
+    min-height: 44px;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+  .constructor-page .prompt-preview {
+    min-height: 0;
+    max-height: 320px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 13px;
+    border-radius: 13px;
+  }
+  .constructor-page .prompt-result {
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .constructor-page .copy-message { font-size: 12px; }
+  .constructor-page .prompt-tips.tip-card {
+    margin-top: 15px;
+    padding: 15px;
+    gap: 11px;
+    border-radius: 17px;
+  }
+  .constructor-page .prompt-tips .tip-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    border-radius: 11px;
+  }
+  .constructor-page .prompt-tips .tip-content h3 { font-size: 14px; margin-bottom: 5px; }
+  .constructor-page .prompt-tips .tip-content p { font-size: 12px; line-height: 1.55; margin-bottom: 8px; }
+
+  /* Обучение: меньше пустоты, содержание без потери читаемости */
+  .guide-page .page-heading { margin-bottom: 23px; }
+  .guide-page .page-heading h1 {
+    margin: 3px 0 8px;
+    font-size: clamp(25px, 6.4vw, 30px);
+    letter-spacing: -.7px;
+  }
+  .guide-page .page-heading p { font-size: 13px; line-height: 1.55; }
+  .guide-page .section-heading {
+    text-align: left;
+    margin-bottom: 15px;
+  }
+  .guide-page .section-heading h2 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -.45px;
+  }
+  .guide-page .structure-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .guide-page .structure-card {
+    padding: 15px 16px;
+    border-radius: 17px;
+  }
+  .guide-page .structure-card h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+  .guide-page .structure-card p {
+    margin: 0 0 9px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .guide-page .structure-example {
+    margin-top: 0;
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .guide-page .comparison-section { margin-top: 26px; margin-bottom: 20px; }
+  .guide-page .comparison-grid { gap: 10px; }
+  .guide-page .comparison-card {
+    padding: 16px;
+    border-radius: 17px;
+  }
+  .guide-page .comparison-header { margin: 0 0 8px; font-size: 15px; }
+  .guide-page .comparison-card p {
+    min-height: 0;
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .guide-page .comparison-note { padding-top: 10px; font-size: 12px; line-height: 1.5; }
+  .guide-page .guide-warning {
+    gap: 10px;
+    padding: 16px;
+    border-radius: 17px;
+  }
+  .guide-page .guide-warning h3 { font-size: 15px; }
+  .guide-page .guide-warning p { font-size: 12px; line-height: 1.55; }
+  .guide-page .guide-action { padding: 24px 0 0; }
+  .guide-page .guide-action .button {
+    padding: 12px 18px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .constructor-page .panel { padding: 14px; }
+  .guide-page .structure-card { padding: 13px 14px; }
+}
