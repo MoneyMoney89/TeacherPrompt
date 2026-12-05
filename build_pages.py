@@ -1,6 +1,7 @@
 """Сборка Teacher Prompt для GitHub Pages, без изменения Flask-файлов."""
 from pathlib import Path
 import json
+import os
 import shutil
 
 ROOT = Path(__file__).resolve().parent
@@ -21,18 +22,19 @@ def main():
     if not isinstance(data, dict) or not isinstance(data.get("prompts"), list):
         raise ValueError('Неверный формат JSON: ожидается {"prompts": [...]}')
 
+    version = os.environ.get("GITHUB_SHA", "local")[:12]
     html = html_file.read_text(encoding="utf-8")
     js = js_file.read_text(encoding="utf-8")
     for name in ("css/style.css", "js/app.js"):
         from_flask = "{{ url_for('static', filename='" + name + "') }}"
         if from_flask not in html:
             raise ValueError(f"Не найдено подключение Flask: {name}")
-        html = html.replace(from_flask, "./static/" + name)
+        html = html.replace(from_flask, "./static/" + name + "?v=" + version)
 
     flask_api = "const API_URL = '/api/prompts';"
     if flask_api not in js:
         raise ValueError("Не найдена строка API_URL в app.js")
-    js = js.replace(flask_api, "const API_URL = './data/prompts.json';", 1)
+    js = js.replace(flask_api, f"const API_URL = './data/prompts.json?v={version}';", 1)
 
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
