@@ -198,7 +198,6 @@
       button.dataset.prompt = item.id;
       button.setAttribute('aria-label', `Открыть конструктор «${item.title}»`);
       button.append(
-        make('span', 'catalog-card-icon', item.icon || '✨'),
         make('span', 'section-label', item.category || 'Конструктор'),
         make('h3', '', item.title),
         make('p', '', item.description || ''),
@@ -415,10 +414,10 @@
         textarea.remove();
         if (!ok) throw new Error('Команда копирования не поддерживается');
       }
-      setText('#copy-message', '✓ Промпт скопирован! Можно вставить его в нейросеть.');
-      if (button) button.textContent = '✓ Скопировано';
+      setText('#copy-message', 'Промпт скопирован! Можно вставить его в нейросеть.');
+      if (button) button.textContent = 'Скопировано';
       window.setTimeout(() => {
-        if (button) button.textContent = '📋 Скопировать промпт';
+        if (button) button.textContent = 'Скопировать промпт';
       }, 1800);
     } catch (error) {
       console.error('Ошибка копирования:', error);
