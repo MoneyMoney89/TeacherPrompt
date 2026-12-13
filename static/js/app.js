@@ -102,11 +102,6 @@
     });
   }
 
-  function syncThemeToggleVisibility(page) {
-    const button = document.getElementById('theme-toggle');
-    if (button) button.hidden = page === 'constructor';
-  }
-
   let visiblePage = null;
 
   function decodeRoute() {
@@ -150,7 +145,6 @@
       document.getElementById(id).hidden = id !== screen;
     }
     visiblePage = screen;
-    syncThemeToggleVisibility(page);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = animate && !reduceMotion && !screenChanged ? 'smooth' : 'instant';
