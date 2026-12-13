@@ -955,3 +955,49 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   z-index: 1;
 }
+
+
+/* Home background: one uninterrupted base color with a soft top glow.
+   No gradient is attached to the hero itself, so there is no seam. */
+.home-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+.home-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 850px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 56% at 82% 13%, rgba(196, 174, 245, .30), transparent 78%),
+    radial-gradient(ellipse 54% 46% at 14% 25%, rgba(177, 220, 232, .24), transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+}
+.home-page > .hero-section,
+.home-page > .catalog-page {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.hero-section,
+:root[data-theme="dark"] .hero-section {
+  isolation: auto;
+  background: transparent;
+}
+:root[data-theme="dark"] .hero-section::after { content: none; }
+:root[data-theme="dark"] body { background: var(--bg); }
+:root[data-theme="dark"] .home-page::before {
+  background:
+    radial-gradient(ellipse 70% 59% at 82% 12%, rgba(139, 54, 209, .28), transparent 78%),
+    radial-gradient(ellipse 62% 48% at 14% 25%, rgba(112, 42, 170, .16), transparent 82%);
+}
+@media (max-width: 760px) {
+  .home-page::before { height: 580px; }
+}
