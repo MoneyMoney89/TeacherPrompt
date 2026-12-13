@@ -70,6 +70,43 @@
     if (element) element.textContent = value;
   }
 
+
+  // Тема интерфейса сохраняется в браузере пользователя.
+  const THEME_STORAGE_KEY = 'teacherprompt-theme';
+  function setTheme(theme, persist = true) {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    const dark = next === 'dark';
+    const button = document.getElementById('theme-toggle');
+    if (button) {
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+      button.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#100d1c' : '#f9f8fd');
+    if (persist) {
+      try { window.localStorage.setItem(THEME_STORAGE_KEY, next); }
+      catch (_) { /* В приватном режиме хранилище может быть заблокировано. */ }
+    }
+  }
+
+  function initializeTheme() {
+    let saved = 'light';
+    try { saved = window.localStorage.getItem(THEME_STORAGE_KEY) || 'light'; }
+    catch (_) { /* Сохраняем светлую тему по умолчанию. */ }
+    setTheme(saved, false);
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme;
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  function syncThemeToggleVisibility(page) {
+    const button = document.getElementById('theme-toggle');
+    if (button) button.hidden = page === 'constructor';
+  }
+
   let visiblePage = null;
 
   function decodeRoute() {
@@ -113,6 +150,7 @@
       document.getElementById(id).hidden = id !== screen;
     }
     visiblePage = screen;
+    syncThemeToggleVisibility(page);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = animate && !reduceMotion && !screenChanged ? 'smooth' : 'instant';
@@ -484,6 +522,7 @@
   }
 
   function init() {
+    initializeTheme();
     attachEvents();
     applyRoute();
     loadPrompts();
