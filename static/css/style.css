@@ -917,3 +917,41 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle { transition: none; }
 }
+
+
+/* Desktop polish: larger theme switch and seamless dark hero transition */
+@media (min-width: 761px) {
+  .theme-toggle {
+    width: 60px;
+    height: 60px;
+    right: 22px;
+    bottom: 22px;
+    border-radius: 20px;
+  }
+  .theme-toggle .theme-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Fade the top purple gradient into the exact catalog background color. */
+:root[data-theme="dark"] .hero-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(153, 58, 232, .24), transparent 55%),
+    radial-gradient(ellipse at 12% 65%, rgba(94, 37, 171, .18), transparent 55%),
+    linear-gradient(180deg, #130f22 0%, #211432 48%, #100d1c 100%);
+}
+:root[data-theme="dark"] .hero-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: clamp(110px, 26%, 240px);
+  background: linear-gradient(to bottom, rgba(16, 13, 28, 0), #100d1c 100%);
+}
+:root[data-theme="dark"] .hero-section .hero-content {
+  position: relative;
+  z-index: 1;
+}
