@@ -934,70 +934,50 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-/* Fade the top purple gradient into the exact catalog background color. */
-:root[data-theme="dark"] .hero-section {
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 82% 18%, rgba(153, 58, 232, .24), transparent 55%),
-    radial-gradient(ellipse at 12% 65%, rgba(94, 37, 171, .18), transparent 55%),
-    linear-gradient(180deg, #130f22 0%, #211432 48%, #100d1c 100%);
-}
-:root[data-theme="dark"] .hero-section::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  inset: auto 0 0;
-  height: clamp(110px, 26%, 240px);
-  background: linear-gradient(to bottom, rgba(16, 13, 28, 0), #100d1c 100%);
-}
-:root[data-theme="dark"] .hero-section .hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-
-/* Home background: one uninterrupted base color with a soft top glow.
-   No gradient is attached to the hero itself, so there is no seam. */
+/* One continuous canvas for the entire homepage.
+   Radial gradients blend into a shared solid color; no block-specific background. */
 .home-page {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--bg);
+  background-color: #f9f8fd;
+  background-image:
+    radial-gradient(ellipse 57% 410px at 81% 175px, rgba(184, 159, 239, .38) 0%, rgba(196, 177, 248, .16) 47%, transparent 100%),
+    radial-gradient(ellipse 45% 325px at 13% 270px, rgba(173, 219, 232, .30) 0%, transparent 100%),
+    radial-gradient(ellipse 42% 280px at 49% 90px, rgba(234, 205, 244, .24) 0%, transparent 100%);
+  background-repeat: no-repeat;
 }
-.home-page::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 850px;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 66% 56% at 82% 13%, rgba(196, 174, 245, .30), transparent 78%),
-    radial-gradient(ellipse 54% 46% at 14% 25%, rgba(177, 220, 232, .24), transparent 80%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+:root[data-theme="dark"] .home-page {
+  background-color: #100d1c;
+  background-image:
+    radial-gradient(ellipse 61% 445px at 80% 165px, rgba(122, 42, 184, .40) 0%, rgba(111, 40, 167, .15) 52%, transparent 100%),
+    radial-gradient(ellipse 48% 360px at 14% 285px, rgba(92, 40, 154, .29) 0%, transparent 100%),
+    radial-gradient(ellipse 39% 290px at 48% 90px, rgba(112, 55, 155, .20) 0%, transparent 100%);
+}
+.home-page::before,
+.home-page::after,
+:root[data-theme="dark"] .hero-section::after {
+  content: none;
 }
 .home-page > .hero-section,
-.home-page > .catalog-page {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-}
+.home-page > .catalog-page,
 .hero-section,
 :root[data-theme="dark"] .hero-section {
-  isolation: auto;
   background: transparent;
+  background-image: none;
 }
-:root[data-theme="dark"] .hero-section::after { content: none; }
-:root[data-theme="dark"] body { background: var(--bg); }
-:root[data-theme="dark"] .home-page::before {
-  background:
-    radial-gradient(ellipse 70% 59% at 82% 12%, rgba(139, 54, 209, .28), transparent 78%),
-    radial-gradient(ellipse 62% 48% at 14% 25%, rgba(112, 42, 170, .16), transparent 82%);
+:root[data-theme="dark"] body {
+  background: #100d1c;
 }
 @media (max-width: 760px) {
-  .home-page::before { height: 580px; }
+  .home-page {
+    background-image:
+      radial-gradient(ellipse 100% 310px at 76% 105px, rgba(184, 159, 239, .32), transparent 100%),
+      radial-gradient(ellipse 78% 260px at 12% 250px, rgba(173, 219, 232, .23), transparent 100%);
+  }
+  :root[data-theme="dark"] .home-page {
+    background-image:
+      radial-gradient(ellipse 100% 310px at 76% 105px, rgba(122, 42, 184, .34), transparent 100%),
+      radial-gradient(ellipse 83% 260px at 12% 250px, rgba(92, 40, 154, .23), transparent 100%);
+  }
 }
